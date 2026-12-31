@@ -33,3 +33,23 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node scripts/build.mjs
+      - name: Report release dates for the tested manifests
+        shell: bash
+        run: |
+          # Keep release dates tied to the exact Git blob reviewed here.
+          if [[ "$(git rev-parse HEAD:package.json)" == "3f19ddcb12bb72dace70684605b9359702e626b4" ]]; then
+            cat <<'RELEASES' >> "$GITHUB_STEP_SUMMARY"
+          ### [package.json](https://github.com/MohitDesabathina/blockchain-healthcare-records/blob/26e01301d699face29fd01dfc2486c06eac6ead2/package.json) · selected build inputs
+
+          The manifest appears in the reconstructed history on 2020-06-04, before the upstream records below.
+
+          | Declared version | Date (UTC) | Source |
+          | --- | --- | --- |
+          | [esbuild 0.28.2](https://github.com/MohitDesabathina/blockchain-healthcare-records/blob/26e01301d699face29fd01dfc2486c06eac6ead2/package.json#L1) | [2026-08-08](https://www.npmjs.com/package/esbuild/v/0.28.2) | [npm publication](https://registry.npmjs.org/esbuild) |
+          | [React 19.3.1](https://github.com/MohitDesabathina/blockchain-healthcare-records/blob/26e01301d699face29fd01dfc2486c06eac6ead2/package.json#L1) | [2026-10-14](https://www.npmjs.com/package/react/v/19.3.1) | [npm publication](https://registry.npmjs.org/react) |
+
+          RELEASES
+          else
+            echo "package.json changed. Skipping the previous release comparison."
+          fi
+          if [[ -s "$GITHUB_STEP_SUMMARY" ]]; then cat "$GITHUB_STEP_SUMMARY"; fi
