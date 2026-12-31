@@ -1,3 +1,5 @@
+> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+
 # App 07
 
 Initial inspection found a planned row, no application directory and no Go executable on PATH or at the standard Windows path. Read the approval table. Created specification and completed design self-review. No tests run yet.

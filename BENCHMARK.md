@@ -7,3 +7,5 @@ Run go run ./cmd/measure from the configured project root. The run seeded 1,000 
 | Grant | 1000 | 5748 | 8612 | 12263 |
 | Read | 1000 | 6062 | 9885 | 15653 |
 | History batch mean | 200 | 244 | 366 | 568 |
+
+The committed JSON is a snapshot. A new run writes `.runtime/bench-*/raw.json` in a separate directory.
